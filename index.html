@@ -1,0 +1,365 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老雕虫 / 燕秀 — 写作者</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary:    #f7f4ef;
+      --bg-secondary:  #eee9e0;
+      --bg-card:       #fdfbf8;
+      --accent-teal:   #4a7c7e;
+      --accent-teal-light: #6fa3a5;
+      --accent-gold:   #b8960c;
+      --accent-gold-light: #d4af37;
+      --text-primary:  #2c2416;
+      --text-secondary:#5a4e3a;
+      --text-muted:    #8a7d68;
+      --border-light:  #d8cfc0;
+      --border-mid:    #b8a98a;
+      --shadow-soft:   0 4px 24px rgba(74,124,126,0.08);
+      --shadow-card:   0 2px 16px rgba(44,36,22,0.07);
+      --radius-sm:     6px;
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --font-serif:    'Noto Serif SC', 'SimSun', serif;
+      --font-sans:     'Noto Sans SC', 'PingFang SC', sans-serif;
+      --transition:    0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="dark"] {
+      --bg-primary:    #1a1710;
+      --bg-secondary:  #221f16;
+      --bg-card:       #252118;
+      --accent-teal:   #6fa3a5;
+      --accent-teal-light: #8dbfc1;
+      --accent-gold:   #d4af37;
+      --accent-gold-light: #e8c84a;
+      --text-primary:  #ede8df;
+      --text-secondary:#c8bfaa;
+      --text-muted:    #8a8070;
+      --border-light:  #3a3428;
+      --border-mid:    #5a5040;
+      --shadow-soft:   0 4px 24px rgba(0,0,0,0.3);
+      --shadow-card:   0 2px 16px rgba(0,0,0,0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-sans); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.8; transition: background-color var(--transition), color var(--transition); overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(circle at 15% 20%, rgba(74,124,126,0.06) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(184,150,12,0.05) 0%, transparent 50%); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { padding: 72px 0; }
+    .theme-toggle { position: fixed; top: 20px; right: 24px; z-index: 1000; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 50px; padding: 6px 14px; cursor: pointer; font-size: 0.78rem; font-family: var(--font-sans); color: var(--text-secondary); display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow-soft); transition: all var(--transition); letter-spacing: 0.05em; }
+    .theme-toggle:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+    .theme-toggle .icon { font-size: 0.95rem; transition: transform 0.4s; }
+    .theme-toggle:hover .icon { transform: rotate(20deg); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 14px 0; background: rgba(247,244,239,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); transition: background var(--transition), border-color var(--transition); }
+    [data-theme="dark"] nav { background: rgba(26,23,16,0.88); }
+    .nav-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+    .nav-brand { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--accent-teal); text-decoration: none; letter-spacing: 0.08em; }
+    .nav-links { display: flex; gap: 28px; list-style: none; margin-left: auto; margin-right: 80px; }
+    .nav-links a { font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.06em; transition: color var(--transition); font-family: var(--font-serif); }
+    .nav-links a:hover { color: var(--accent-teal); }
+    .hero { padding-top: 140px; padding-bottom: 80px; text-align: center; }
+    .hero-ornament { font-size: 1.4rem; color: var(--accent-gold); letter-spacing: 0.3em; margin-bottom: 28px; opacity: 0.7; animation: fadeInDown 0.8s ease both; }
+    .hero-names { font-family: var(--font-serif); font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; letter-spacing: 0.06em; animation: fadeInUp 0.8s 0.1s ease both; }
+    .hero-names .sep { color: var(--accent-gold); font-weight: 300; margin: 0 16px; font-size: 0.7em; vertical-align: middle; }
+    .hero-subtitle { margin-top: 12px; font-family: var(--font-serif); font-size: 1.05rem; color: var(--accent-teal); letter-spacing: 0.22em; animation: fadeInUp 0.8s 0.2s ease both; }
+    .hero-divider { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--accent-gold), transparent); margin: 32px auto; animation: fadeIn 1s 0.3s ease both; }
+    .hero-pen-note { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; animation: fadeInUp 0.8s 0.35s ease both; }
+    .pen-tag { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-serif); letter-spacing: 0.08em; }
+    .pen-tag .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .pen-tag.poetry .dot { background: var(--accent-teal); }
+    .pen-tag.fiction .dot { background: var(--accent-gold); }
+    .hero-bio { margin-top: 36px; max-width: 640px; margin-left: auto; margin-right: auto; font-size: 0.95rem; color: var(--text-secondary); line-height: 2; font-family: var(--font-serif); animation: fadeInUp 0.8s 0.45s ease both; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-label { font-size: 0.72rem; letter-spacing: 0.28em; color: var(--accent-teal); text-transform: uppercase; font-family: var(--font-sans); margin-bottom: 10px; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 600; color: var(--text-primary); letter-spacing: 0.08em; display: inline-block; }
+    .section-title::after { content: ''; display: block; width: 40px; height: 2px; background: var(--accent-gold); margin: 12px auto 0; border-radius: 1px; }
+    .craft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 600px) { .craft-grid { grid-template-columns: 1fr; } }
+    .craft-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 32px 28px; box-shadow: var(--shadow-card); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); position: relative; overflow: hidden; }
+    .craft-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; border-radius: 2px 0 0 2px; }
+    .craft-card.poetry::before { background: var(--accent-teal); }
+    .craft-card.fiction::before { background: var(--accent-gold); }
+    .craft-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .craft-card.poetry:hover { border-color: var(--accent-teal-light); }
+    .craft-card.fiction:hover { border-color: var(--accent-gold-light); }
+    .craft-icon { font-size: 2rem; margin-bottom: 14px; }
+    .craft-name { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; letter-spacing: 0.06em; }
+    .craft-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.9; font-family: var(--font-serif); }
+    #poetry { background: var(--bg-secondary); }
+    .poetry-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+    @media (max-width: 680px) { .poetry-layout { grid-template-columns: 1fr; } }
+    .qr-panel { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px 24px; text-align: center; box-shadow: var(--shadow-card); position: sticky; top: 100px; }
+    .qr-title { font-family: var(--font-serif); font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px; letter-spacing: 0.08em; line-height: 1.7; }
+    .qr-box { width: 160px; height: 160px; margin: 0 auto 14px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-light); background: #fff; }
+    .qr-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qr-caption { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.05em; }
+    .poems-col { display: flex; flex-direction: column; gap: 32px; }
+    .poem-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 32px 32px 28px; box-shadow: var(--shadow-card); transition: box-shadow var(--transition); }
+    .poem-card:hover { box-shadow: var(--shadow-soft); }
+    .poem-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+    .poem-form { font-family: var(--font-serif); font-size: 0.8rem; color: var(--accent-teal); letter-spacing: 0.12em; background: rgba(74,124,126,0.1); padding: 2px 10px; border-radius: 50px; }
+    .poem-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.1em; }
+    .poem-body { font-family: var(--font-serif); font-size: 1.02rem; color: var(--text-primary); line-height: 2.2; letter-spacing: 0.08em; }
+    .poem-body .stanza { margin-bottom: 16px; }
+    .poem-body .stanza:last-child { margin-bottom: 0; }
+    .poem-body p { margin: 0; }
+    .poem-meta { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-light); font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-sans); letter-spacing: 0.06em; text-align: right; }
+    .fiction-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 44px; box-shadow: var(--shadow-card); margin-bottom: 32px; transition: box-shadow var(--transition); }
+    .fiction-card:hover { box-shadow: var(--shadow-soft); }
+    @media (max-width: 600px) { .fiction-card { padding: 28px 22px; } }
+    .novel-header { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+    .novel-badge { background: linear-gradient(135deg, var(--accent-gold), #c8a415); color: #fff; font-family: var(--font-serif); font-size: 0.78rem; padding: 4px 14px; border-radius: 50px; letter-spacing: 0.1em; flex-shrink: 0; margin-top: 4px; }
+    .novel-title { font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; color: var(--text-primary); letter-spacing: 0.1em; margin-bottom: 4px; }
+    .novel-byline { font-size: 0.84rem; color: var(--text-muted); font-family: var(--font-serif); letter-spacing: 0.06em; }
+    .novel-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--accent-gold); display: block; }
+    .stat-label { font-size: 0.74rem; color: var(--text-muted); letter-spacing: 0.08em; }
+    .novel-desc { font-family: var(--font-serif); font-size: 0.93rem; color: var(--text-secondary); line-height: 2.1; margin-bottom: 28px; }
+    .novel-desc p + p { margin-top: 14px; }
+    .find-novel { background: var(--bg-secondary); border: 1px dashed var(--border-mid); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 28px; }
+    .find-novel-title { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; letter-spacing: 0.06em; }
+    .find-novel-steps { font-size: 0.84rem; color: var(--text-muted); font-family: var(--font-serif); line-height: 2; }
+    .find-novel-steps .step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+    .step-num { background: var(--accent-teal); color: #fff; font-size: 0.68rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; font-family: var(--font-sans); }
+    .video-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px 32px; box-shadow: var(--shadow-card); transition: box-shadow var(--transition); }
+    .video-card:hover { box-shadow: var(--shadow-soft); }
+    .video-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .video-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .video-icon.bili { background: #00a1d6; color: #fff; }
+    .video-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.06em; }
+    .video-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .video-desc { font-size: 0.86rem; color: var(--text-secondary); font-family: var(--font-serif); line-height: 1.9; margin-bottom: 18px; }
+    .video-links { display: flex; flex-direction: column; gap: 10px; }
+    .video-link-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-secondary); transition: border-color var(--transition), background var(--transition); }
+    .video-link-item:hover { border-color: var(--accent-teal); background: rgba(74,124,126,0.06); }
+    .video-link-icon { font-size: 1rem; }
+    .video-link-text { flex: 1; font-size: 0.84rem; font-family: var(--font-serif); }
+    .video-link-text .platform { font-weight: 600; color: var(--text-primary); display: block; }
+    .video-link-text .account { color: var(--text-muted); font-size: 0.78rem; }
+    .video-link-text a { color: var(--accent-teal); text-decoration: none; font-size: 0.78rem; word-break: break-all; }
+    .video-link-text a:hover { text-decoration: underline; }
+    footer { padding: 48px 0 36px; border-top: 1px solid var(--border-light); text-align: center; background: var(--bg-secondary); }
+    .footer-names { font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); letter-spacing: 0.14em; margin-bottom: 8px; }
+    .footer-copy { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; }
+    .footer-ornament { font-size: 1.2rem; color: var(--accent-gold); opacity: 0.5; margin: 14px 0 6px; letter-spacing: 0.3em; }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 500px) { .nav-links { display: none; } section { padding: 52px 0; } .hero { padding-top: 110px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式">
+    <span class="icon" id="themeIcon">☽</span>
+    <span id="themeLabel">夜间</span>
+  </button>
+  <nav aria-label="主导航">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">老雕虫 / 燕秀</a>
+      <ul class="nav-links">
+        <li><a href="#craft">专长</a></li>
+        <li><a href="#poetry">诗歌</a></li>
+        <li><a href="#fiction">小说</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+      <h1 class="hero-names">老雕虫<span class="sep">/</span>燕秀</h1>
+      <p class="hero-subtitle">写 作 者</p>
+      <div class="hero-divider"></div>
+      <div class="hero-pen-note">
+        <span class="pen-tag poetry"><span class="dot"></span>「老雕虫」— 诗歌笔名</span>
+        <span class="pen-tag fiction"><span class="dot"></span>「燕秀」— 小说笔名</span>
+      </div>
+      <p class="hero-bio">「老雕虫」和「燕秀」是同一个作者的两个笔名——「老雕虫」用于诗歌，「燕秀」用于小说。老雕虫的诗歌作品发表于纽约未名诗歌等网络媒体，近十年间有一百余首。燕秀的长篇小说《圆明挽歌》近期发表于微信读书平台。</p>
+    </div>
+  </section>
+  <section id="craft">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Craft</p>
+        <h2 class="section-title">专长</h2>
+      </div>
+      <div class="craft-grid reveal">
+        <div class="craft-card poetry">
+          <div class="craft-icon">🖋</div>
+          <div class="craft-name">格律诗词创作</div>
+          <div class="craft-desc">用古代的格律写当代的生活。在严整的词牌与平仄之中，寻找当下时光的质感与温度。</div>
+        </div>
+        <div class="craft-card fiction">
+          <div class="craft-icon">📜</div>
+          <div class="craft-name">小说创作</div>
+          <div class="craft-desc">用实证的方法写虚构的故事。以严谨的史料考据为骨，以虚构的人物情感为肉，塑造有血有肉的历史叙事。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="poetry">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Poetry · 老雕虫</p>
+        <h2 class="section-title">诗歌</h2>
+      </div>
+      <div class="poetry-layout">
+        <div class="qr-panel reveal">
+          <p class="qr-title">扫码关注<br/>纽约未名诗歌</p>
+          <div class="qr-box">
+            <img src="qr.jpg" alt="纽约未名诗歌二维码" />
+          </div>
+          <p class="qr-caption">纽约未名诗歌</p>
+        </div>
+        <div class="poems-col">
+          <div class="poem-card reveal">
+            <div class="poem-header">
+              <span class="poem-form">词牌</span>
+              <h3 class="poem-title">蝶恋花 &nbsp;·&nbsp; 盐城竹林商城</h3>
+            </div>
+            <div class="poem-body">
+              <div class="stanza">
+                <p>谁道八零年代好，</p>
+                <p>曲径厅堂，</p>
+                <p>触目菲林倒。</p>
+                <p>巷窄檐低灯盏少，</p>
+                <p>漆窗木柜栏杆巧。</p>
+              </div>
+              <div class="stanza">
+                <p>最是寻常鲜味道，</p>
+                <p>白汽氤氲，</p>
+                <p>烧麦和蒸饺。</p>
+                <p>犹记从前肉不饱，</p>
+                <p>未期终念时光老。</p>
+              </div>
+            </div>
+            <div class="poem-meta">老雕虫 · 20260218</div>
+          </div>
+          <div class="poem-card reveal">
+            <div class="poem-header">
+              <span class="poem-form">词牌</span>
+              <h3 class="poem-title">水调歌头 &nbsp;·&nbsp; 台儿庄</h3>
+            </div>
+            <div class="poem-body">
+              <div class="stanza">
+                <p>苏鲁运河畔，天下第一庄。</p>
+                <p>旅商辐辏，小桥流水人家忙。</p>
+                <p>黄发垂髫仕女，观览美食游艺，日夜笙歌扬。</p>
+                <p>城古实重建，前事未能忘。</p>
+              </div>
+              <div class="stanza">
+                <p>悲滕县，壮临沂，烈禹王。</p>
+                <p>近身搏命，寸地片瓦皆沙场。</p>
+                <p>军无川滇桂陕，将有王张孙李，热血好儿郎。</p>
+                <p>岁岁榴花艳，抗战精神长。</p>
+              </div>
+            </div>
+            <div class="poem-meta">老雕虫 · 20260224</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="fiction">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Fiction · 燕秀</p>
+        <h2 class="section-title">小说</h2>
+      </div>
+      <div class="fiction-card reveal">
+        <div class="novel-header">
+          <span class="novel-badge">长篇小说</span>
+          <div class="novel-title-block">
+            <div class="novel-title">《圆明挽歌》</div>
+            <div class="novel-byline">燕秀 著 &nbsp;·&nbsp; 发表于微信读书</div>
+          </div>
+        </div>
+        <div class="novel-stats">
+          <div class="stat-item"><span class="stat-num">48</span><span class="stat-label">章 + 尾声</span></div>
+          <div class="stat-item"><span class="stat-num">约20万</span><span class="stat-label">字</span></div>
+          <div class="stat-item"><span class="stat-num">1860</span><span class="stat-label">年 · 历史背景</span></div>
+        </div>
+        <div class="novel-desc">
+          <p>《圆明挽歌》描写了1860年圆明园被英法联军劫掠（10月6—8日）、被英军焚毁（10月18—19日）以及此前此后共约一个月的故事，由虚构/半虚构的主要人物游走于真实的历史场景中，串联起真实的历史事件。所涉及的人、事、景、物均尽力忠于史实，有本可依。</p>
+          <p>在第二次鸦片战争、以及圆明园劫难的大背景下，小说以抢救《四库全书荟要》为主线，以主要人物之间的感情纠葛为副线，刻画了中方、西方、以及跨越中西方的众多人物，力图展示一幅丰富多彩的人物群像。</p>
+          <p>圆明园的劫难是中华民族难以忘怀的伤痛，然而对于很多人，这个伤痛是抽象和概念化的，甚至是充满误会的。作者希望通过这部小说，以一种通俗的方式、帮助读者理解圆明园以及它所承载的家国意义和人世情怀，在圆明园遭受劫难之前进行一次深入的游园，领略它的绝世芳华。</p>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:10px;">每一章由咸丰帝的御制诗文开头；尾声交代各主要人物的命运、重要物品的命运、以及圆明三园的命运。</p>
+        </div>
+        <div class="find-novel">
+          <div class="find-novel-title">📖 如何阅读《圆明挽歌》</div>
+          <div class="find-novel-steps">
+            <div class="step"><span class="step-num">1</span><span>在<strong>微信读书 App</strong> 或微信读书<strong>小程序</strong>里搜索「圆明挽歌」</span></div>
+            <div class="step"><span class="step-num">2</span><span>或直接使用小程序链接：<code style="font-size:0.8rem; background:var(--bg-primary); padding:2px 6px; border-radius:4px;">#小程序://微信读书/y8wVZ4aNnuB1cag</code></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-header">
+          <div class="video-icon bili">▶</div>
+          <div>
+            <div class="video-title">「重识圆明园」主题分享</div>
+            <div class="video-sub">共17个视频 · B站 &amp; 微信视频号</div>
+          </div>
+        </div>
+        <p class="video-desc">围绕《圆明挽歌》的创作背景与历史考据，作者推出系列视频分享，深入介绍圆明园的历史、建筑与人文。</p>
+        <div class="video-links">
+          <div class="video-link-item">
+            <span class="video-link-icon">📺</span>
+            <div class="video-link-text">
+              <span class="platform">哔哩哔哩（B站）</span>
+              <span class="account">账号：圆明挽歌</span>
+              <a href="https://www.bilibili.com/video/BV1xh6KBoEcs/?vd_source=414862cd3db4318ebdedd03d9bbeb33f" target="_blank" rel="noopener noreferrer">点击观看视频 →</a>
+            </div>
+          </div>
+          <div class="video-link-item">
+            <span class="video-link-icon">📱</span>
+            <div class="video-link-text">
+              <span class="platform">微信视频号</span>
+              <span class="account">搜索账号：scholarwithsword</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <div class="footer-names">老雕虫 / 燕秀</div>
+      <div class="footer-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+      <div class="footer-copy">写作者 &nbsp;·&nbsp; 诗歌 &amp; 小说</div>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    let dark = false;
+    toggle.addEventListener('click', () => {
+      dark = !dark;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+      icon.textContent = dark ? '☀' : '☽';
+      label.textContent = dark ? '日间' : '夜间';
+    });
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+```
